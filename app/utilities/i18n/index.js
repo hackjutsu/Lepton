@@ -1,3 +1,4 @@
+const ar = require('./locales/ar')
 const en = require('./locales/en')
 const es = require('./locales/es')
 const fr = require('./locales/fr')
@@ -9,6 +10,7 @@ const zhHant = require('./locales/zh-Hant')
 
 const DEFAULT_LOCALE = 'en'
 const catalogs = {
+  ar,
   en,
   es,
   fr,
@@ -21,6 +23,7 @@ const catalogs = {
 
 const supportedLocales = [
   { code: 'en', name: 'English' },
+  { code: 'ar', name: 'العربية' },
   { code: 'es', name: 'Español' },
   { code: 'fr', name: 'Français' },
   { code: 'ja', name: '日本語' },
