@@ -9,6 +9,7 @@ import {
 } from '../../app/utilities/i18n'
 import builderConfig from '../../electron-builder'
 import { getElectronLanguages } from '../../configs/electronLanguages'
+import ar from '../../app/utilities/i18n/locales/ar'
 import en from '../../app/utilities/i18n/locales/en'
 import es from '../../app/utilities/i18n/locales/es'
 import fr from '../../app/utilities/i18n/locales/fr'
@@ -19,6 +20,7 @@ import zhHans from '../../app/utilities/i18n/locales/zh-Hans'
 import zhHant from '../../app/utilities/i18n/locales/zh-Hant'
 
 const catalogs = {
+  ar,
   es,
   fr,
   ja,
@@ -90,6 +92,12 @@ describe('i18n utilities', () => {
     expect(t('login.title')).toBe('로그인')
   })
 
+  it('supports Arabic locale', () => {
+    expect(configureI18n('ar')).toBe('ar')
+    expect(t('login.title')).toBe('تسجيل الدخول')
+    expect(t('login.continueAs', { username: 'octocat' })).toBe('المتابعة باسم octocat')
+  })
+
   it('supports Turkish locale', () => {
     expect(configureI18n('tr')).toBe('tr')
     expect(t('login.title')).toBe('Giriş')
@@ -155,6 +163,7 @@ describe('i18n utilities', () => {
     const locales = getSupportedLocales()
     expect(locales).toEqual([
       { code: 'en', name: 'English' },
+      { code: 'ar', name: 'العربية' },
       { code: 'es', name: 'Español' },
       { code: 'fr', name: 'Français' },
       { code: 'ja', name: '日本語' },
@@ -187,6 +196,7 @@ describe('i18n utilities', () => {
   it('maps every supported locale to the expected Electron resource names', () => {
     expect(getElectronLanguages(getSupportedLocales())).toEqual([
       'en-US',
+      'ar',
       'es',
       'fr',
       'ja',
