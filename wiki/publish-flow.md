@@ -89,6 +89,7 @@ Release workflow
     +--> build Windows:
     |       NSIS installer for x64 and ia32
     |       7z archive for x64 and ia32
+    |       NSIS installer and 7z archive for arm64 (optional, own step)
     |       unsigned by policy
     |
     +--> build Linux:
@@ -107,6 +108,9 @@ stable auto-update metadata is available
 
 The macOS job builds Intel and Apple Silicon artifacts in one electron-builder
 run so `latest-mac.yml` is generated once for the full macOS artifact set.
+
+The Windows arm64 artifacts are built in a separate step with their own
+`latest-arm64.yml`. If that step fails, the release goes out without them.
 
 ## macOS Gatekeeper And Windows SmartScreen
 
@@ -215,11 +219,12 @@ Lepton-1.10.2-mac-x64.dmg
 Lepton-1.10.2-mac-arm64.zip
 Lepton-1.10.2-win-x64.exe
 Lepton-1.10.2-win-ia32.7z
+Lepton-1.10.2-win-arm64.exe
 Lepton-1.10.2-linux-x64.AppImage
 Lepton-1.10.2-linux-x64.snap
 ```
 
-Updater metadata files such as `latest.yml` and `latest-mac.yml` are also
+Updater metadata files such as `latest.yml`, `latest-arm64.yml` and `latest-mac.yml` are also
 generated and published with GitHub release assets.
 
 ## Failure Handling
