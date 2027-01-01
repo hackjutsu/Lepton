@@ -317,6 +317,25 @@ jobs:
           node ./node_modules/electron-builder/cli.js --win --x64 --ia32 --publish ${{ needs.release-context.outputs.publish_policy }}
           node ./.github/scripts/assert-release-artifacts.js Windows .exe .7z
 
+      # Uses its own update file, latest-arm64.yml, so latest.yml stays x64 and
+      # ia32 only. A failure here must not hold back the release.
+      # Without the BCJ filter, electron-builder 26.15.3 makes an arm64 installer
+      # that leaves out Lepton.exe (electron-builder issue 9983).
+      - name: Build and publish Windows arm64 artifacts
+        continue-on-error: true
+        timeout-minutes: 15
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          ELECTRON_BUILDER_7Z_FILTER: BCJ
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node ./node_modules/electron-builder/cli.js --win nsis 7z --arm64 \
+            -c.win.publish.provider=github \
+            -c.win.publish.releaseType=${{ needs.release-context.outputs.github_release_type }} \
+            -c.win.publish.channel=latest-arm64 \
+            --publish ${{ needs.release-context.outputs.publish_policy }}
+
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
